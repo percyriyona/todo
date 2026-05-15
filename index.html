@@ -1,0 +1,115 @@
+<html>
+    <head>
+        <title>TODO</title>
+        <style>
+            body{
+                font-family: Arial, Helvetica, sans-serif;
+                background-color: blanchedalmond;
+                text-align: center;
+                
+            }
+            .container{
+                 display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 10px;
+                margin: 20px auto;
+                background: white;
+                padding: 20px;
+                border-radius: 10px;
+                width: 350px;
+                box-shadow: 0px,0px,10px rgba(0,0,0,0.2);
+               
+            }
+            h1{
+                text-align: center;
+                
+                color: coral;
+
+            }
+            input{
+                width: 70%;
+                padding: 8px;
+                border: 1px solid#ccc;
+            }
+            button{
+                padding: 8px 12px;
+                background-color: hotpink;
+                color: white;
+                cursor: pointer;
+            }
+            button:hover{
+                background-color: #45a049;
+
+            }
+            ul{
+                list-style-type: none;
+                
+               
+            }
+            li{
+               
+                margin-top: 8px;
+                padding: 8px;
+                border-radius: 5px;
+            }
+            
+        </style>
+    </head>
+    <body>
+        <h2>TODO LIST</h2>
+        <ul id="todolist">
+        </ul>
+        <div class="container">
+ <input id="addtask" type="text">
+ <!-- <button id="submit" onclick="addtask()">add task</button> -->
+  <button id="submit">add task</button>
+        </div>
+        <h1>completed</h1>
+        <ul id="donelist">
+        </ul>
+       
+
+    </body>
+    <script>
+           let submit = document.getElementById("submit");
+           let addtask=document.getElementById("addtask");
+           let todolist=document.getElementById("todolist");
+           let donelist=document.getElementById("donelist");
+
+           //using array as datastructure to store multiple todo tasks in the unorderedlist....
+
+           let list=new Array();
+
+
+           submit.addEventListener('click',(event)=>{
+            //console.log(addtask.value);                         //prints value given in i/p field
+
+
+            if(addtask.value!=""){
+
+                  list.push(addtask.value);                             //value given in i/p field is pushed to the array
+            console.log(list);
+
+            todolist.innerHTML +='<li id="'+(list.length-1)+'"><button onclick="complete('+(list.length-1)+')">'+addtask.value+'</button></li>'   
+            //list.length-1 is a variable... 
+            //+= is used so that value inserted gets append and doesn't get replaced...
+            //storing it  as button such that when it is clicked it means that the particular task is completed.
+
+
+             addtask.value="";                                    //previous value doesn't stay in input field
+
+             
+            }
+                                               
+
+           });
+
+   
+           function complete(id){
+                donelist.innerHTML += '<li>'+list[id]+'</li>';
+                document.getElementById(id).style.display="none";   //hides work from todolist ul...
+             }
+
+    </script>
+</html>
